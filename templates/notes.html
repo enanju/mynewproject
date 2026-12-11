@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Notes Manager (CRUD)</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 760px; margin: 40px auto; padding: 0 16px; background: #f8fafc; color: #0f172a; }
+    nav { display: flex; gap: 12px; margin-bottom: 24px; }
+    nav a { text-decoration: none; padding: 8px 14px; border-radius: 6px; font-weight: 600; background: #e2e8f0; color: #0f172a; }
+    nav a.active { background: #2563eb; color: #fff; }
+    .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 16px; margin-bottom: 20px; box-shadow: 0 1px 2px rgba(0,0,0,0.04); }
+    .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    input { padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 14px; flex: 1; min-width: 180px; }
+    button { padding: 8px 14px; border: none; border-radius: 6px; font-size: 14px; cursor: pointer; font-weight: 600; }
+    .btn-add { background: #2563eb; color: #fff; }
+    .btn-save { background: #16a34a; color: #fff; }
+    .btn-del { background: #dc2626; color: #fff; }
+    table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 10px; overflow: hidden; border: 1px solid #e2e8f0; }
+    th, td { padding: 12px; text-align: left; border-bottom: 1px solid #e2e8f0; }
+    th { background: #f1f5f9; font-size: 13px; text-transform: uppercase; color: #475569; }
+    td form { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="/">Tasks Page</a>
+    <a href="/notes" class="active">Notes Page</a>
+  </nav>
+
+  <h1>Notes Manager (Page 2)</h1>
+
+  <div class="card">
+    <form action="/notes/add" method="POST" class="row">
+      <input type="text" name="subject" placeholder="Note subject..." required />
+      <input type="text" name="body" placeholder="Note details..." required />
+      <button type="submit" class="btn-add">Add Note</button>
+    </form>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Subject & Details (Edit + Save)</th>
+        <th>Delete</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for note in notes %}
+      <tr>
+        <td>#{{ note[0] }}</td>
+        <td>
+          <form action="/notes/update/{{ note[0] }}" method="POST">
+            <input type="text" name="subject" value="{{ note[1] }}" required />
+            <input type="text" name="body" value="{{ note[2] }}" required />
+            <button type="submit" class="btn-save">Save</button>
+          </form>
+        </td>
+        <td>
+          <form action="/notes/delete/{{ note[0] }}" method="POST">
+            <button type="submit" class="btn-del">Delete</button>
+          </form>
+        </td>
+      </tr>
+      {% else %}
+      <tr>
+        <td colspan="3" style="text-align:center; color:#64748b;">No notes yet. Add one above.</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</body>
+</html>
